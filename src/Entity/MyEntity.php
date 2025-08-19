@@ -1,13 +1,13 @@
 <?php
+
 namespace App\Entity;
 
+use App\Doctrine\Types\CustomTypes;
 use App\Repository\MyEntityRepository;
 use DateTimeImmutable;
 use DateTimeInterface;
-use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Context;
-use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
 
 #[ORM\Entity(repositoryClass: MyEntityRepository::class)]
@@ -25,7 +25,7 @@ class MyEntity
     /**
      * @var DateTimeImmutable[]
      */
-    #[ORM\Column(type: Types::JSON, options: ['default' => '[]'])]
+    #[ORM\Column(type: CustomTypes::DATETIME_IMMUTABLES, options: ['default' => '[]'])]
     private array $multiDates = [];
 
     public function getId(): ?int
